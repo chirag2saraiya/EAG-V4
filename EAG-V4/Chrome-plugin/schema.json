@@ -1,0 +1,31 @@
+{
+  "type": "object",
+  "properties": {
+    "mode": {"type": "string", "enum": ["summary", "answer"]},
+    "summary": {"type": "string"},
+    "key_points": {"type": "array", "items": {"type": "string"}},
+    "answer": {"type": "string"},
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "quote": {"type": "string"},
+          "section": {"type": "string"}
+        },
+        "required": ["quote", "section"],
+        "additionalProperties": false
+      }
+    },
+    "insufficient_information": {"type": "boolean"}
+  },
+  "required": [
+    "mode",
+    "summary",
+    "key_points",
+    "answer",
+    "evidence",
+    "insufficient_information"
+  ],
+  "additionalProperties": false
+}

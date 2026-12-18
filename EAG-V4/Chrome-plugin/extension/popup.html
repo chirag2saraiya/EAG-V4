@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Page Assistant Gemini</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <h1>Page Assistant</h1>
+        <p id="page-title" class="page-title">Reading current page…</p>
+      </header>
+
+      <label for="provider">Model</label>
+      <select id="provider">
+        <option value="gemini">Google Gemini Flash</option>
+        <option value="ollama">Ollama (local)</option>
+      </select>
+      <p id="privacy-note" class="notice"></p>
+
+      <label for="question">Summarize the page or ask a question</label>
+      <textarea id="question" rows="4" spellcheck="true">Summarize this page. Include the key points and important version numbers.</textarea>
+
+      <div class="actions">
+        <button id="summarize" class="secondary" type="button">Summarize</button>
+        <button id="ask" type="button">Ask</button>
+      </div>
+
+      <p id="status" role="status" aria-live="polite">Connecting to the local assistant…</p>
+      <pre id="streaming" aria-live="polite" hidden></pre>
+      <section id="answer" aria-label="Validated answer" hidden></section>
+      <footer>Replies stream as JSON, then the backend validates the schema and page quotes. A validation failure gets one repair attempt.</footer>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

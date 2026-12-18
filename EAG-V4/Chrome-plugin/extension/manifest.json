@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Page Assistant (Gemini + Ollama)",
+  "version": "1.0.0",
+  "description": "Summarize a page or ask questions with streaming JSON-validated Gemini or Ollama responses.",
+  "permissions": ["activeTab", "scripting"],
+  "host_permissions": ["http://127.0.0.1:8766/*"],
+  "action": {
+    "default_title": "Summarize or ask about this page",
+    "default_popup": "popup.html"
+  }
+}

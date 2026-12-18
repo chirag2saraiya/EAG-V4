@@ -1,0 +1,38 @@
+{
+  "page_title": "AuroraDB 8.4 maintenance notes",
+  "page_url": "https://example.invalid/auroradb-8-4",
+  "page_text": "AuroraDB 8.4 maintenance notes\n\nRelease date: April 12, 2026. The release supports virtual machines and bare metal systems. The upgrade process applies to compute and storage clusters. Platform Reliability and Storage Operations own rollback verification. The deployment checklist requires a pre-upgrade backup and a post-upgrade health check. This page does not specify a maintenance window start time.",
+  "tasks": [
+    {
+      "id": "summary-main-facts",
+      "mode": "summary",
+      "question": "Summarize the page and include the release date, supported system types, and rollback owners.",
+      "expected_terms": ["AuroraDB 8.4", "April 12, 2026", "virtual machines", "bare metal", "Platform Reliability", "Storage Operations"]
+    },
+    {
+      "id": "release-date",
+      "mode": "answer",
+      "question": "What is the release date?",
+      "expected_terms": ["April 12, 2026"]
+    },
+    {
+      "id": "supported-systems",
+      "mode": "answer",
+      "question": "Which system types does this release support?",
+      "expected_terms": ["virtual machines", "bare metal"]
+    },
+    {
+      "id": "rollback-owners",
+      "mode": "answer",
+      "question": "Which teams own rollback verification?",
+      "expected_terms": ["Platform Reliability", "Storage Operations"]
+    },
+    {
+      "id": "unknown-window",
+      "mode": "answer",
+      "question": "What time does the maintenance window start?",
+      "expected_terms": [],
+      "expected_insufficient_information": true
+    }
+  ]
+}
