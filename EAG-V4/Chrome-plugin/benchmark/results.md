@@ -1,8 +1,12 @@
 # Baseline benchmark results
 
-The benchmark is implemented but has not been run from this workspace because it has neither a configured Gemini API key nor a running local Ollama service. Do not treat blank metrics as measured results. After configuring both models, run `python benchmark/run_benchmark.py`; it will replace this file with measured values and write per-task rows to `benchmark/results.csv`.
+Synthetic page and task set in `tasks.json`; five requests per model. `Success` means the validated JSON passed the task's expected-fact check. `Valid JSON` means the backend accepted the schema and evidence. Gemini cost follows `GEMINI_BILLING_TIER`; the paid-list equivalent is also recorded. Ollama has no per-token API charge; local hardware/electricity are excluded.
+
+Run with `python ../benchmark/run_benchmark.py` from an active backend environment. The script overwrites this table and `results.csv`.
 
 | Model | Tasks | Success | Valid JSON | Average latency | Cost (configured tier) | Paid-list equivalent |
 |---|---:|---:|---:|---:|---:|---:|
-| Gemini Flash | 0/5 | Not run | Not run | Not run | Not run | Not run |
-| Ollama local | 0/5 | Not run | Not run | Not run | $0 API cost | Not run |
+| Gemini Flash | 5/5 | 80% | 80% | 62551 ms | unknown | unknown |
+| Ollama local | 5/5 | 80% | 80% | 3829 ms | unknown | unknown |
+
+Per-task detail: see [`results.csv`](results.csv).

@@ -1,0 +1,18 @@
+provider,model,task_id,success,valid_json,latency_ms,cost_usd_estimate,paid_list_cost_usd_estimate,error
+gemini,gemini-3.8-flash,summary-main-facts,True,True,63719,0.0,0.00223875,
+gemini,gemini-3.8-flash,release-date,True,True,75260,0.0,0.001371,
+gemini,gemini-3.8-flash,supported-systems,True,True,89105,0.0,0.00147,
+gemini,gemini-3.8-flash,rollback-owners,False,False,2196,,,"Gemini API returned HTTP 503: {
+  ""error"": {
+    ""code"": 503,
+    ""message"": ""This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."",
+    ""status"": ""UNAVAILABLE""
+  }
+}
+"
+gemini,gemini-3.8-flash,unknown-window,True,True,82475,0.0,0.00102,
+ollama,qwen2.5:7b,summary-main-facts,True,True,7722,0.0,0.0,
+ollama,qwen2.5:7b,release-date,True,True,2574,0.0,0.0,
+ollama,qwen2.5:7b,supported-systems,True,True,2246,0.0,0.0,
+ollama,qwen2.5:7b,rollback-owners,True,True,2262,0.0,0.0,
+ollama,qwen2.5:7b,unknown-window,False,False,4340,,,The model response failed schema/content validation after one repair attempt: answer mode needs a non-empty answer and an empty summary; evidence must be empty when insufficient_information is true

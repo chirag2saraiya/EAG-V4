@@ -13,8 +13,7 @@
           "quote": {"type": "string"},
           "section": {"type": "string"}
         },
-        "required": ["quote", "section"],
-        "additionalProperties": false
+        "required": ["quote", "section"]
       }
     },
     "insufficient_information": {"type": "boolean"}
@@ -26,6 +25,5 @@
     "answer",
     "evidence",
     "insufficient_information"
-  ],
-  "additionalProperties": false
+  ]
 }
