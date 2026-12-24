@@ -1,10 +1,10 @@
 # Agent run
 
-Run ID: `92c00de2`
+Run ID: `5feb4cd9`
 
 ## User request
 
-plan Srilanka trip from Mumbai for 9 (4 couple , so 4 rooms ) adults , for last week of Feb 2027 . Give estimates . for 6 nights . Assume best data if some info is not provided .
+plan Srilanka trip from Mumbai for 2 adults , for last week of Feb 2027 . Give estimates . for 6 nights . Assume best data if some info is not provided .
 
 ## Agent activity
 
@@ -26,11 +26,11 @@ plan Srilanka trip from Mumbai for 9 (4 couple , so 4 rooms ) adults , for last 
   "turn": 1,
   "name": "search_flights",
   "arguments": {
-    "destination": "CMB",
+    "return_date": "2027-02-27",
     "origin": "BOM",
-    "adults": 9,
-    "departure_date": "2027-02-22",
-    "return_date": "2027-02-28"
+    "departure_date": "2027-02-21",
+    "adults": 2,
+    "destination": "CMB"
   }
 }
 ```
@@ -46,28 +46,28 @@ plan Srilanka trip from Mumbai for 9 (4 couple , so 4 rooms ) adults , for last 
     "currency": "INR",
     "offers": [
       {
-        "price": 258723,
+        "price": 64202,
+        "airlines": "Air India",
+        "stops": 0,
+        "duration_minutes": 155
+      },
+      {
+        "price": 65088,
         "airlines": "IndiGo",
         "stops": 0,
         "duration_minutes": 150
       },
       {
-        "price": 270297,
-        "airlines": "Air India",
-        "stops": 0,
-        "duration_minutes": 155
-      },
-      {
-        "price": 288801,
+        "price": 66208,
         "airlines": "SriLankan",
         "stops": 0,
         "duration_minutes": 145
       },
       {
-        "price": 278325,
-        "airlines": "Air India",
+        "price": 62936,
+        "airlines": "IndiGo",
         "stops": 0,
-        "duration_minutes": 155
+        "duration_minutes": 150
       }
     ],
     "note": "Prices can change before booking."
@@ -83,9 +83,10 @@ plan Srilanka trip from Mumbai for 9 (4 couple , so 4 rooms ) adults , for last 
   "turn": 1,
   "name": "search_hotels",
   "arguments": {
+    "rooms": 1,
+    "check_out": "2027-02-27",
     "adults": 2,
-    "check_out": "2027-02-28",
-    "check_in": "2027-02-22",
+    "check_in": "2027-02-21",
     "city": "Colombo"
   }
 }
@@ -100,49 +101,50 @@ plan Srilanka trip from Mumbai for 9 (4 couple , so 4 rooms ) adults , for last 
   "name": "search_hotels",
   "result": {
     "currency": "INR",
+    "rooms_requested": 1,
     "hotels": [
+      {
+        "name": "The Kingsbury Colombo",
+        "stars": 5,
+        "rating": 4.5,
+        "price_per_night": "₹8,384",
+        "numeric_price_per_night": 8384,
+        "link": "https://www.thekingsburyhotel.com/?utm_source=google&utm_medium=organic&utm_campaign=gbp"
+      },
       {
         "name": "Taj Samudra, Colombo",
         "stars": 5,
         "rating": 4.5,
-        "price_per_night": "₹10,112",
-        "numeric_price_per_night": 10112,
+        "price_per_night": "₹9,959",
+        "numeric_price_per_night": 9959,
         "link": "https://www.tajhotels.com/en-in/hotels/taj-samudra-colombo?utm_source=Google&utm_medium=Local&utm_campaign=Taj-Samudra-Colombo"
+      },
+      {
+        "name": "Granbell Hotel Colombo",
+        "stars": 4,
+        "rating": 4.5,
+        "price_per_night": "₹6,217",
+        "numeric_price_per_night": 6217,
+        "link": "https://granbellhotel.lk/"
       },
       {
         "name": "Radisson Hotel Colombo",
         "stars": 4,
         "rating": 4.5,
-        "price_per_night": "₹8,691",
-        "numeric_price_per_night": 8691,
+        "price_per_night": "₹8,690",
+        "numeric_price_per_night": 8690,
         "link": "https://www.radissonhotels.com/en-us/hotels/radisson-colombo?cid=a:se+b:gmb+c:apac+i:local+e:rad+d:seap+h:LKCMB2"
       },
       {
         "name": "Hilton Colombo",
         "stars": 5,
         "rating": 4.6,
-        "price_per_night": "₹11,816",
-        "numeric_price_per_night": 11816,
+        "price_per_night": "₹11,721",
+        "numeric_price_per_night": 11721,
         "link": "https://www.hilton.com/en/hotels/colhitw-hilton-colombo/?SEO_id=GMB-APAC-TW-COLHITW"
-      },
-      {
-        "name": "Granbell Hotel Colombo",
-        "stars": 4,
-        "rating": 4.5,
-        "price_per_night": "₹6,264",
-        "numeric_price_per_night": 6264,
-        "link": "https://granbellhotel.lk/"
-      },
-      {
-        "name": "The Kingsbury Colombo",
-        "stars": 5,
-        "rating": 4.5,
-        "price_per_night": "₹8,996",
-        "numeric_price_per_night": 8996,
-        "link": "https://www.thekingsburyhotel.com/?utm_source=google&utm_medium=organic&utm_campaign=gbp"
       }
     ],
-    "note": "Hotel prices may be nightly and can change before booking."
+    "note": "Prices are per room per night when shown. Confirm availability for all requested rooms before booking."
   }
 }
 ```
@@ -155,9 +157,9 @@ plan Srilanka trip from Mumbai for 9 (4 couple , so 4 rooms ) adults , for last 
   "turn": 1,
   "name": "find_itinerary_guides",
   "arguments": {
-    "days": 6,
-    "interests": "culture, nature, beaches",
-    "destination": "Sri Lanka"
+    "interests": "culture nature beaches",
+    "destination": "Sri Lanka",
+    "days": 6
   }
 }
 ```
@@ -170,7 +172,7 @@ plan Srilanka trip from Mumbai for 9 (4 couple , so 4 rooms ) adults , for last 
   "turn": 1,
   "name": "find_itinerary_guides",
   "result": {
-    "search_query": "Sri Lanka 6 day itinerary travel blog culture, nature, beaches",
+    "search_query": "Sri Lanka 6 day itinerary travel blog culture nature beaches",
     "guides": [
       {
         "title": "The Best Sri Lanka Itinerary: Culture, Adventure and ...",
@@ -207,10 +209,11 @@ plan Srilanka trip from Mumbai for 9 (4 couple , so 4 rooms ) adults , for last 
   "turn": 2,
   "name": "calculate_trip_budget",
   "arguments": {
-    "flight_total": 258723,
+    "extra_estimate": 0,
     "nights": 6,
-    "hotel_per_night": 8691,
-    "extra_estimate": 0
+    "flight_total": 62936,
+    "rooms": 1,
+    "hotel_per_night": 6217
   }
 }
 ```
@@ -223,7 +226,14 @@ plan Srilanka trip from Mumbai for 9 (4 couple , so 4 rooms ) adults , for last 
   "turn": 2,
   "name": "calculate_trip_budget",
   "result": {
-    "error": "Tool 'calculate_trip_budget' received incomplete or invalid arguments. Please check the required fields."
+    "currency": "INR",
+    "flight_total": 62936,
+    "hotel_per_night": 6217,
+    "rooms": 1,
+    "nights": 6,
+    "hotel_total": 37302,
+    "extra_estimate": 0,
+    "estimated_total": 100238
   }
 }
 ```
@@ -238,174 +248,59 @@ plan Srilanka trip from Mumbai for 9 (4 couple , so 4 rooms ) adults , for last 
 }
 ```
 
-### Tool Call — turn 3
-
-```json
-{
-  "type": "tool_call",
-  "turn": 3,
-  "name": "calculate_trip_budget",
-  "arguments": {
-    "extra_estimate": 0,
-    "hotel_per_night": 34764,
-    "flight_total": 258723,
-    "nights": 6
-  }
-}
-```
-
-### Tool Result — turn 3
-
-```json
-{
-  "type": "tool_result",
-  "turn": 3,
-  "name": "calculate_trip_budget",
-  "result": {
-    "error": "Tool 'calculate_trip_budget' received incomplete or invalid arguments. Please check the required fields."
-  }
-}
-```
-
-### Llm Request — turn 4
-
-```json
-{
-  "type": "llm_request",
-  "turn": 4,
-  "history_message_count": 7
-}
-```
-
-### Tool Call — turn 4
-
-```json
-{
-  "type": "tool_call",
-  "turn": 4,
-  "name": "calculate_trip_budget",
-  "arguments": {
-    "extra_estimate": 0,
-    "hotel_per_night": 8691,
-    "nights": 6,
-    "flight_total": 258723
-  }
-}
-```
-
-### Tool Result — turn 4
-
-```json
-{
-  "type": "tool_result",
-  "turn": 4,
-  "name": "calculate_trip_budget",
-  "result": {
-    "error": "Tool 'calculate_trip_budget' received incomplete or invalid arguments. Please check the required fields."
-  }
-}
-```
-
-### Llm Request — turn 5
-
-```json
-{
-  "type": "llm_request",
-  "turn": 5,
-  "history_message_count": 9
-}
-```
-
-### Tool Call — turn 5
-
-```json
-{
-  "type": "tool_call",
-  "turn": 5,
-  "name": "calculate_trip_budget",
-  "arguments": {
-    "hotel_per_night": 0,
-    "flight_total": 258723,
-    "extra_estimate": 0,
-    "nights": 6
-  }
-}
-```
-
-### Tool Result — turn 5
-
-```json
-{
-  "type": "tool_result",
-  "turn": 5,
-  "name": "calculate_trip_budget",
-  "result": {
-    "error": "Tool 'calculate_trip_budget' received incomplete or invalid arguments. Please check the required fields."
-  }
-}
-```
-
-### Llm Request — turn 6
-
-```json
-{
-  "type": "llm_request",
-  "turn": 6,
-  "history_message_count": 11
-}
-```
-
-### Model Message — turn 6
+### Model Message — turn 3
 
 ```json
 {
   "type": "model_message",
-  "turn": 6,
-  "text": "Here is your complete travel plan and estimate for a group of 9 adults (4 couples requiring 4 rooms) traveling from Mumbai to Sri Lanka for 6 nights during the last week of February 2027 (February 22 to February 28, 2027).\n\n---\n\n### **Flight Information (Round Trip from BOM to CMB)**\n- **Route:** Mumbai (BOM) to Colombo (CMB)\n- **Dates:** February 22, 2027 – February 28, 2027\n- **Airlines & Options:** Direct flights are available via carriers like IndiGo and Air India (approx. 2.5 hours duration).\n- **Estimated Flight Cost:** Starting around **₹258,723 total** for all 9 passengers (economy round trip).\n\n---\n\n### **Accommodation Options (4 Rooms for 6 Nights)**\n*Note: Hotel prices are listed per room, per night.*\n- **Radisson Hotel Colombo (4-Star):** ~₹8,691 per night per room ([Radisson Hotel Colombo](https://www.radissonhotels.com/en-us/hotels/radisson-colombo?cid=a:se+b:gmb+c:apac+i:local+e:rad+d:seap+h:LKCMB2))\n- **Taj Samudra, Colombo (5-Star):** ~₹10,112 per night per room ([Taj Samudra, Colombo](https://www.tajhotels.com/en-in/hotels/taj-samudra-colombo?utm_source=Google&utm_medium=Local&utm_campaign=Taj-Samudra-Colombo))\n- **The Kingsbury Colombo (5-Star):** ~₹8,996 per night per room ([The Kingsbury Colombo](https://www.thekingsburyhotel.com/?utm_source=google&utm_medium=organic&utm_campaign=gbp))\n\n*(For 4 rooms over 6 nights at Radisson Colombo, the total lodging estimate is approximately ₹208,584).*\n\n---\n\n### **6-Day Itinerary Highlights**\nBased on local highlights (inspired by guides like [Minor Hotels Sri Lanka Itinerary](https://www.minorhotels.com/en/blog/places/sri-lanka/6-day-itinerary) and [Kimkim Sri Lanka Highlights](https://www.kimkim.com/c/sri-lankan-summer-highlights-6-days)):\n\n- **Day 1: Arrival & Colombo Nightlife**\n  - Land at Colombo Airport (CMB) and check into your hotel.\n  - Spend the evening exploring Park Street Mews, enjoying local street food, or having drinks at Uncle’s Bar.\n- **Day 2: Cultural Triangle / Sigiriya & Dambulla**\n  - Travel north toward Sigiriya.\n  - Visit the Dambulla Cave Temple complex with its magnificent Buddha statues and murals.\n- **Day 3: Sigiriya Rock Fortress & Wildlife**\n  - Climb the iconic Sigiriya Rock Fortress in the morning.\n  - Enjoy a jeep safari in Minneriya National Park to spot wild elephants and local wildlife.\n- **Day 4: Coastal Transfer & Relaxation (Bentota/Kalutara)**\n  - Head down to the scenic coastal belt of Bentota.\n  - Spend the afternoon relaxing on golden sand beaches or enjoying water sports.\n- **Day 5: Galle Fort & Southern Charm**\n  - Take a day trip to the historic UNESCO World Heritage site of Galle Fort.\n  - Explore its colonial ramparts, boutique cafes, and artisan shops.\n- **Day 6: Return to Colombo & Departure**\n  - Shop for souvenirs or enjoy some final local delicacies at Pettah Market before transferring to the airport for your flight back to Mumbai."
+  "turn": 3,
+  "text": "Here is your 6-night beginner-friendly trip plan and budget estimate for Sri Lanka, departing from Mumbai in the last week of February 2027 for 2 adults.\n\n---\n\n### ✈️ Flight Options (Mumbai to Colombo)\nRound-trip flights for 2 adults (approximate starting prices retrieved from live searches):\n* **IndiGo:** ~₹62,936 total (Non-stop, ~2.5 hours each way)\n* **Air India:** ~₹64,202 total (Non-stop)\n\n### 🏨 Hotel Options (Colombo / Regional Stay)\n4-star and 5-star hotel options per night for 1 room (2 guests):\n* **Granbell Hotel Colombo** (4-star): ~₹6,217 per night\n* **The Kingsbury Colombo** (5-star): ~₹8,384 per night\n* **Taj Samudra, Colombo** (5-star): ~₹9,959 per night\n\n---\n\n### 🗺️ Day-by-Day Itinerary \n*(Adapted from travel guides like [Minor Hotels 6-Day Itinerary](https://www.minorhotels.com/en/blog/places/sri-lanka/6-day-itinerary))*\n\n* **Day 1: Arrival & Colombo Nightlife**\n  * Land in Colombo and check into your hotel.\n  * Head out to **Park Street Mews** for dinner and drinks at buzzing spots like Uncle's Bar or Jazzabel, followed by local street food staples like kottu or egg roti.\n* **Day 2: Cultural Heritage & Dambulla/Sigiriya**\n  * Travel inland towards the cultural triangle.\n  * Explore the magnificent **Dambulla Cave Temple**, featuring ancient rock carvings, murals, and numerous Buddha statues.\n* **Day 3: Sigiriya Rock Fortress & Wildlife**\n  * Climb the iconic **Sigiriya Rock Fortress** and pass through the historic Lion's Gate.\n  * Enjoy an afternoon jeep safari in **Minneriya National Park** to spot wild elephants and rich birdlife.\n* **Day 4: Scenic Southern Coast / Bentota**\n  * Head towards the coastline to enjoy the laid-back beach vibe and water sports in **Bentota**.\n* **Day 5: Galle Fort (The Dutch Touch)**\n  * Take a day trip to explore the historic UNESCO-listed **Galle Fort**, walking along ramparts lined with cafes, boutiques, and colonial architecture.\n* **Day 6: Southern Charm & Return**\n  * Spend a relaxed morning soaking in the beach views in Tangalle or Colombo before heading to the airport for your return flight to Mumbai.\n\n---\n\n### 💰 Estimated Trip Budget\nUsing IndiGo flights and Granbell Hotel Colombo (₹6,217/night for 6 nights):\n\n* **Flights (Round-trip for 2):** ₹62,936\n* **Hotel (6 nights, 1 room):** ₹37,302\n* **Estimated Total:** **₹100,238** *(excluding local transport, food, and activities)*"
 }
 ```
 
 ## Final answer
 
-Here is your complete travel plan and estimate for a group of 9 adults (4 couples requiring 4 rooms) traveling from Mumbai to Sri Lanka for 6 nights during the last week of February 2027 (February 22 to February 28, 2027).
+Here is your 6-night beginner-friendly trip plan and budget estimate for Sri Lanka, departing from Mumbai in the last week of February 2027 for 2 adults.
 
 ---
 
-### **Flight Information (Round Trip from BOM to CMB)**
-- **Route:** Mumbai (BOM) to Colombo (CMB)
-- **Dates:** February 22, 2027 – February 28, 2027
-- **Airlines & Options:** Direct flights are available via carriers like IndiGo and Air India (approx. 2.5 hours duration).
-- **Estimated Flight Cost:** Starting around **₹258,723 total** for all 9 passengers (economy round trip).
+### ✈️ Flight Options (Mumbai to Colombo)
+Round-trip flights for 2 adults (approximate starting prices retrieved from live searches):
+* **IndiGo:** ~₹62,936 total (Non-stop, ~2.5 hours each way)
+* **Air India:** ~₹64,202 total (Non-stop)
+
+### 🏨 Hotel Options (Colombo / Regional Stay)
+4-star and 5-star hotel options per night for 1 room (2 guests):
+* **Granbell Hotel Colombo** (4-star): ~₹6,217 per night
+* **The Kingsbury Colombo** (5-star): ~₹8,384 per night
+* **Taj Samudra, Colombo** (5-star): ~₹9,959 per night
 
 ---
 
-### **Accommodation Options (4 Rooms for 6 Nights)**
-*Note: Hotel prices are listed per room, per night.*
-- **Radisson Hotel Colombo (4-Star):** ~₹8,691 per night per room ([Radisson Hotel Colombo](https://www.radissonhotels.com/en-us/hotels/radisson-colombo?cid=a:se+b:gmb+c:apac+i:local+e:rad+d:seap+h:LKCMB2))
-- **Taj Samudra, Colombo (5-Star):** ~₹10,112 per night per room ([Taj Samudra, Colombo](https://www.tajhotels.com/en-in/hotels/taj-samudra-colombo?utm_source=Google&utm_medium=Local&utm_campaign=Taj-Samudra-Colombo))
-- **The Kingsbury Colombo (5-Star):** ~₹8,996 per night per room ([The Kingsbury Colombo](https://www.thekingsburyhotel.com/?utm_source=google&utm_medium=organic&utm_campaign=gbp))
+### 🗺️ Day-by-Day Itinerary 
+*(Adapted from travel guides like [Minor Hotels 6-Day Itinerary](https://www.minorhotels.com/en/blog/places/sri-lanka/6-day-itinerary))*
 
-*(For 4 rooms over 6 nights at Radisson Colombo, the total lodging estimate is approximately ₹208,584).*
+* **Day 1: Arrival & Colombo Nightlife**
+  * Land in Colombo and check into your hotel.
+  * Head out to **Park Street Mews** for dinner and drinks at buzzing spots like Uncle's Bar or Jazzabel, followed by local street food staples like kottu or egg roti.
+* **Day 2: Cultural Heritage & Dambulla/Sigiriya**
+  * Travel inland towards the cultural triangle.
+  * Explore the magnificent **Dambulla Cave Temple**, featuring ancient rock carvings, murals, and numerous Buddha statues.
+* **Day 3: Sigiriya Rock Fortress & Wildlife**
+  * Climb the iconic **Sigiriya Rock Fortress** and pass through the historic Lion's Gate.
+  * Enjoy an afternoon jeep safari in **Minneriya National Park** to spot wild elephants and rich birdlife.
+* **Day 4: Scenic Southern Coast / Bentota**
+  * Head towards the coastline to enjoy the laid-back beach vibe and water sports in **Bentota**.
+* **Day 5: Galle Fort (The Dutch Touch)**
+  * Take a day trip to explore the historic UNESCO-listed **Galle Fort**, walking along ramparts lined with cafes, boutiques, and colonial architecture.
+* **Day 6: Southern Charm & Return**
+  * Spend a relaxed morning soaking in the beach views in Tangalle or Colombo before heading to the airport for your return flight to Mumbai.
 
 ---
 
-### **6-Day Itinerary Highlights**
-Based on local highlights (inspired by guides like [Minor Hotels Sri Lanka Itinerary](https://www.minorhotels.com/en/blog/places/sri-lanka/6-day-itinerary) and [Kimkim Sri Lanka Highlights](https://www.kimkim.com/c/sri-lankan-summer-highlights-6-days)):
+### 💰 Estimated Trip Budget
+Using IndiGo flights and Granbell Hotel Colombo (₹6,217/night for 6 nights):
 
-- **Day 1: Arrival & Colombo Nightlife**
-  - Land at Colombo Airport (CMB) and check into your hotel.
-  - Spend the evening exploring Park Street Mews, enjoying local street food, or having drinks at Uncle’s Bar.
-- **Day 2: Cultural Triangle / Sigiriya & Dambulla**
-  - Travel north toward Sigiriya.
-  - Visit the Dambulla Cave Temple complex with its magnificent Buddha statues and murals.
-- **Day 3: Sigiriya Rock Fortress & Wildlife**
-  - Climb the iconic Sigiriya Rock Fortress in the morning.
-  - Enjoy a jeep safari in Minneriya National Park to spot wild elephants and local wildlife.
-- **Day 4: Coastal Transfer & Relaxation (Bentota/Kalutara)**
-  - Head down to the scenic coastal belt of Bentota.
-  - Spend the afternoon relaxing on golden sand beaches or enjoying water sports.
-- **Day 5: Galle Fort & Southern Charm**
-  - Take a day trip to the historic UNESCO World Heritage site of Galle Fort.
-  - Explore its colonial ramparts, boutique cafes, and artisan shops.
-- **Day 6: Return to Colombo & Departure**
-  - Shop for souvenirs or enjoy some final local delicacies at Pettah Market before transferring to the airport for your flight back to Mumbai.
+* **Flights (Round-trip for 2):** ₹62,936
+* **Hotel (6 nights, 1 room):** ₹37,302
+* **Estimated Total:** **₹100,238** *(excluding local transport, food, and activities)*
